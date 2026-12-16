@@ -1299,15 +1299,15 @@ __asm{
 	else if (argc == 1) //not using console
 	{
 		//http://162.253.153.219/cgi-bin/ChaiTables.cgi/?cgi_TableType=Astr&cgi_country=Astro&cgi_USAcities1=1&cgi_USAcities2=0&cgi_searchradius=&cgi_Placename=United_Kingdom&cgi_eroslatitude=55.398869&cgi_eroslongitude=3.388176&cgi_eroshgt=700.55&cgi_geotz=0&cgi_exactcoord=OFF&cgi_MetroArea=&cgi_types=11&cgi_ignoretiles=OFF&cgi_RoundSecond=-1&cgi_AddCushion=1&cgi_24hr=&cgi_typezman=7&cgi_yrheb=5782&cgi_optionheb=1&cgi_UserNumber=5298&cgi_Language=English&cgi_erosaprn=0.5&cgi_erosdiflat=1&cgi_erosdiflon=1&cgi_DTMs=1&cgi_AllowShaving=ON
-		strcpy( TableType, "Chai" ); //"BY" ); //"Chai" ); //"Astr" ); //"BY"); //"Astr"); //"Chai" ); //"BY"); //"Astr"); //"Chai"); //"BY"); //"Astr"); //"BY");//"Chai" ); //"BY" ); //"Chai" );//"Astr" );//"Chai" )//"BY" );
+		strcpy( TableType, "BY" ); //"Chai" ); //"BY" ); //"Chai" ); //"Astr" ); //"BY"); //"Astr"); //"Chai" ); //"BY"); //"Astr"); //"Chai"); //"BY"); //"Astr"); //"BY");//"Chai" ); //"BY" ); //"Chai" );//"Astr" );//"Chai" )//"BY" );
 		//yesmetro = 0;
-		strcpy( MetroArea, "Jerusalem" ); //"Vancouver"); //"Jerusalem" ); //"acco" ); //"Baltimore"); //"Lakewood" ); //"beit_shemes_combined" ); //"Lakewood" ); //"Baltimore" ); //"beit_ariyeh"); //"Astr"); //"Baltimore" ); //"Lakewood" ); //"Jerusalem" ); //"Lakewood" ); //"chazon" ); //"jerusalem");//"beit-shemes"); //"jerusalem"); //"London"); //"jerusalem"); //"Kfar Pinas");//"Mexico");//"jerusalem"); //"almah"); //"jerusalem" ); //"telz_stone_ravshulman"; //"???_????";
+		strcpy( MetroArea, "acco" ); //"Jerusalem" ); //"Vancouver"); //"Jerusalem" ); //"acco" ); //"Baltimore"); //"Lakewood" ); //"beit_shemes_combined" ); //"Lakewood" ); //"Baltimore" ); //"beit_ariyeh"); //"Astr"); //"Baltimore" ); //"Lakewood" ); //"Jerusalem" ); //"Lakewood" ); //"chazon" ); //"jerusalem");//"beit-shemes"); //"jerusalem"); //"London"); //"jerusalem"); //"Kfar Pinas");//"Mexico");//"jerusalem"); //"almah"); //"jerusalem" ); //"telz_stone_ravshulman"; //"???_????";
 		strcpy( country, "Israel" ); //"Canada" ); //"Israel" ); //"USA" ); //"Israel" ); //"USA" ); //"Israel" ); //"Astro"); //"USA" ); //"Israel" ); //"USA" ); //"Israel");//"England"); //"Israel");//"Mexico");//"Israel" ); //"USA" ); //"Reykjavik, Iceland" ); //"USA" );//"Israel";
 		UserNumber = 302343;
 		g_yrheb = 5787; //5783; //5782; //5781; //5779;//5776; //5775;
 		zmanyes = 1; //1; //0; //1;//1; //0; //1; //0 = no zemanim, 1 = zemanim
 		typezman = 2; //8; //3; //8; // acc. to which opinion
-		optionheb = true; //true; //false; //true; //false; //true; //false; //true;//false;
+		optionheb = true; //false; //true; //false; //true; //false; //true;//false;
 		RoundSecondsin = 5; //1;//5;
 
 		///unique to Chai tables
@@ -4245,8 +4245,9 @@ short WriteTables(char TitleZman[], short numsort, short numzman, bool sefira, b
 				InsertHolidays(caldayHeb, caldayEng, calday, calhebweek,
 					&i, &j, &k, &yrn, yl, &ntotshabos, &dayweek,
 					&fshabos, &nshabos, &addmon, iheb );
-
-				nyr = atoi( Mid(caldayEng, 8, 4, buff) );
+				
+				//nyr = atoi( Mid(caldayEng, 8, 4, buff) ); //no longer universal for both Hebrew/English date formats
+				nyr = atoi(caldayEng + strlen(caldayEng) - 4); //fix 121626
 				dy = (double)j;
 
 				if (!SingleDay || (SingleDay && SingleYr == nyr && SingleDayNum == j ))
@@ -4567,7 +4568,8 @@ short WriteTables(char TitleZman[], short numsort, short numzman, bool sefira, b
 					&i, &j, &k, &yrn, yl, &ntotshabos, &dayweek,
 					&fshabos, &nshabos, &addmon, iheb );
 
-				nyr = atoi( Mid(caldayEng, 8, 4, buff) );
+				//nyr = atoi( Mid(caldayEng, 8, 4, buff) ); //no longer works universally for English/Hebrew
+				nyr = atoi(caldayEng + strlen(caldayEng) - 4); //fix 12/16/26
 				dy = (double)j;
 
 				if (!SingleDay || (SingleDay && SingleYr == nyr && SingleDayNum == j ))
@@ -4787,7 +4789,8 @@ short WriteTables(char TitleZman[], short numsort, short numzman, bool sefira, b
 					&i, &j, &k, &yrn, yl, &ntotshabos, &dayweek,
 					&fshabos, &nshabos, &addmon, iheb );
 
-				nyr = atoi( Mid(caldayEng, 8, 4, buff) );
+				//nyr = atoi( Mid(caldayEng, 8, 4, buff) ); //no longer universal for hebrew/english dates
+				nyr = atoi(caldayEng + strlen(caldayEng) - 4); //fix 12/16/26
 				dy = (double)j;
 
 				if (!SingleDay || (SingleDay && SingleYr == nyr && SingleDayNum == j ))
@@ -16433,7 +16436,7 @@ short AstronSunrise(short *ndirec, double *dy, double *lr, double *lt, double *t
 	if (!VDW_REF) {
 		if (*lt >= 0. && *nweather == 3 && (*dy <= (double) *ns3 ||
 			*dy >= (double) *ns4) && *adhocrise) {
-			//add winter adhoc fix for sunset
+			//add winter adhoc fix for sunrise
 			nacurr = nacurrFix; //15;
 		}
 	} else {
@@ -16644,6 +16647,49 @@ short PrintMultiColTable(char filzman[], short ExtTemp[], bool sefira, bool nusa
 					}
 
 					numzman++;
+
+					////////////////////////////////////////////////////////////
+					/*
+					//CoPilot's replacement 12/16/26
+
+					const short NUMENTRIES = 8;
+					char strarr[NUMENTRIES][MAXDBLSIZE];
+
+					if (ParseString(zmanstring, ",", strarr, NUMENTRIES) == 0)
+					{
+						for (short j = 0; j < NUMENTRIES; j++)
+						{
+							strncpy(&zmannames[numzman][j][0],
+									strarr[j],
+									MAXDBLSIZE - 1);
+
+							zmannames[numzman][j][MAXDBLSIZE - 1] = '\0';
+
+							Trim(
+								Replace(
+									&zmannames[numzman][j][0],
+									'\"',
+									' '
+								)
+							);
+
+							if (diagnostics4)
+							{
+								Errorbuff[0] = 0;
+
+								sprintf(Errorbuff,
+										"description[%d] = %s",
+										j,
+										&zmannames[numzman][j][0]);
+
+								WriteErrorString(Errorbuff, &Write_flag);
+							}
+						}
+
+						numzman++;
+					}
+					*/
+					///////////////////////////////////////////////////////////
 
 				}
 			}
@@ -22771,6 +22817,7 @@ static void calendar_js_string(const char *s) {
     putchar('"');
 }
 
+
 /////////////////////////////////////////////////////////////////////////////////////////////
 //ChatGPT version 10/20/26
 void print_calendar_footer_with_script(short typezman) {
@@ -22937,6 +22984,28 @@ void print_calendar_footer_with_script(short typezman) {
 	fputs("    return String(text || '').toLowerCase().indexOf(String(month || '').toLowerCase()) !== -1;\n", stdout);
 	fputs("}\n", stdout);
 	///////////////////////////////////////////////////////////////////
+
+	//////////////function to parse the legend///////////
+	fputs("function readLegend() {\n", stdout);
+    fputs("   var legend = [];\n", stdout);
+
+    fputs("   var text = document.body.innerText;\n", stdout);
+
+    fputs("   var re = /([א-ת]{1,2})\\s*=\\s*([^\\|\\n]+)/g;\n", stdout);
+
+    fputs("   var m;\n", stdout);
+
+    fputs("   while ((m = re.exec(text)) !== null)\n", stdout);
+    fputs("   {\n", stdout);
+    fputs("      legend.push({\n", stdout);
+    fputs("         letter : m[1].trim(),\n", stdout);
+    fputs("         title  : m[2].trim()\n", stdout);
+    fputs("      });\n", stdout);
+    fputs("   }\n", stdout);
+
+    fputs("   return legend;\n", stdout);
+	fputs("}\n", stdout);
+	////////////////////////////////////////////////////////////////////////////
 
     fputs("window.generateBikureiYosefFormat = function () {\n", stdout);
     fputs("    var monthsList = [cal.M_1,cal.M_2,cal.M_3,cal.M_4,cal.M_5,cal.M_6,cal.M_7,cal.M_8,cal.M_9,cal.M_10,cal.M_11,cal.M_12,cal.M_13];\n", stdout);
@@ -23123,9 +23192,68 @@ void print_calendar_footer_with_script(short typezman) {
     fputs("    html += 'color:#563300; ';\n", stdout);
     fputs("    html += '} ';\n", stdout);
     ///////////////////////////////
+	////////////////////////legend table css////Copilot 110326//////////
+    fputs("    html += '.legend-table th { ';\n", stdout);
+    fputs("    html += 'font-size:14pt !important; ';\n", stdout);
+    fputs("    html += 'padding:10px !important; ';\n", stdout);
+    fputs("    html += '} ';\n", stdout);
+
+    fputs("    html += '.legend-table td { ';\n", stdout);
+    fputs("    html += 'font-size:12pt !important; ';\n", stdout);
+    fputs("    html += 'padding:8px !important; ';\n", stdout);
+    fputs("    html += '} ';\n", stdout);
+	//////////////////////////////////////////////
 
     fputs("    html += '</style></head><body>';\n", stdout);
     fputs("    \n", stdout);
+
+	//////////////////////legend explanatory page Copilot suggestions added 110326
+	fputs("    var legend = readLegend();\n", stdout);
+
+	fputs("    html += '<div class=\"month-container\" ';\n", stdout);
+	fputs("    html += 'style=\"page-break-after:always;\">';\n", stdout);
+
+	fputs("    html += '<div class=\"calendar-header\">';\n", stdout);
+
+	fputs("    html += '<h1>מקרא המזנים</h1>';\n", stdout);
+
+	fputs("    html += '</div>';\n", stdout);
+
+	fputs("    html += '<table class=\"elegant-table legend-table\">';\n", stdout);
+
+	fputs("    html += '<thead>';\n", stdout);
+
+	fputs("    html += '<tr>';\n", stdout);
+
+	fputs("    html += '<th>סימון</th>';\n", stdout);
+	fputs("    html += '<th>פירוש</th>';\n", stdout);
+
+	fputs("    html += '</tr>';\n", stdout);
+
+	fputs("    html += '</thead><tbody>';\n", stdout);
+
+	//print the legend
+	fputs("    for (var li = 0; li < legend.length; li++)\n", stdout);
+	fputs("    {\n", stdout);
+	fputs("        html += '<tr>';\n", stdout);
+
+ 	fputs("       html += '<td>' +\n", stdout);
+ 	fputs("           escapeHtml(legend[li].letter) +\n", stdout);
+ 	fputs("           '</td>';\n", stdout);
+
+ 	fputs("       html += '<td>' +\n", stdout);
+	fputs("            escapeHtml(legend[li].title) +\n", stdout);
+	fputs("            '</td>';\n", stdout);
+
+	fputs("        html += '</tr>';\n", stdout);
+	fputs("    }\n", stdout);
+
+	//close the page
+	fputs("    html += '</tbody></table>';\n", stdout);
+
+	fputs("    html += '</div>';\n", stdout);
+	///////////////////////////////////////////////////////////
+
     fputs("    for(var m = 0; m < monthsList.length; m++) {\n", stdout);
     fputs("        var currentMonthName = monthsList[m];\n", stdout);
 	fputs("        var monthDisplayTitle = cal.TXT_MONTH + ': ' + currentMonthName;\n", stdout);
@@ -23394,7 +23522,14 @@ void print_calendar_footer_with_script(short typezman) {
 	fputs("                 escapeHtml(dayKey) +\n", stdout);
 	fputs("                 '</td>' +\n", stdout);
 	
-	fputs("                 '<td colspan=\"16\">' +\n", stdout);
+	if (typezman <=3)
+	{
+		fputs("                 '<td colspan=\"16\">' +\n", stdout);
+	}
+	else if (typezman >=3 && typezman <=5) //fixed 110226
+	{
+		fputs("                 '<td colspan=\"17\">' +\n", stdout);
+	}
 	fputs("                 escapeHtml(specialRows[si].text) +\n", stdout);
 	fputs("                 '</td>' +\n", stdout);
 	
